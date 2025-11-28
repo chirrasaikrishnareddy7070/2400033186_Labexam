@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KL University - Department Info</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f2f2f2;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      margin-top: 0;
+    }
+
+    ul {
+      margin-top: 10px;
+      padding-left: 20px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      .card {
+        padding: 15px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <h1>KL University - Department Information</h1>
+
+  <div id="departments"></div>
+
+  <script>
+    // Static department data (normally Next.js getStaticProps)
+    const departments = [
+      {
+        id: 1,
+        name: "Computer Science & Engineering",
+        hod: "Dr. S. Ravi Kumar",
+        contact: "cse@kluniversity.in",
+        faculty: [
+          "Dr. A. Rakesh",
+          "Prof. B. Sushma",
+          "Dr. K. Srinivas"
+        ]
+      },
+      {
+        id: 2,
+        name: "Electronics & Communication Engineering",
+        hod: "Dr. P. Anitha",
+        contact: "ece@kluniversity.in",
+        faculty: [
+          "Dr. V. Kiran",
+          "Prof. S. Anjali",
+          "Dr. T. Manoj"
+        ]
+      },
+      {
+        id: 3,
+        name: "Mechanical Engineering",
+        hod: "Dr. N. Suresh",
+        contact: "mech@kluniversity.in",
+        faculty: [
+          "Dr. M. Raju",
+          "Prof. L. Kavitha",
+          "Dr. K. Manoj"
+        ]
+      }
+    ];
+
+    // Render department cards
+    const container = document.getElementById("departments");
+
+    departments.forEach(dept => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      card.innerHTML = `
+        <h2>${dept.name}</h2>
+        <p><strong>HOD:</strong> ${dept.hod}</p>
+        <p><strong>Contact:</strong> ${dept.contact}</p>
+        <h4>Faculty Members:</h4>
+        <ul>
+          ${dept.faculty.map(f => `<li>${f}</li>`).join("")}
+        </ul>
+      `;
+
+      container.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
